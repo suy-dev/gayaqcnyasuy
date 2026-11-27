@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kalkulator QC Lapangan</title>
+<title>QC Butuh Ini Uhuy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -168,15 +168,15 @@ input[type=file]{font-size:13px;max-width:100%}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="brand"><h1>Kalkulator QC Lapangan</h1><p>Pekerjaan CSA &amp; UGC · acuan Pedoman Mutu SEI Edisi 2026</p></div>
+  <div class="brand"><h1>QC Butuh Ini Uhuy</h1><p>SOR dan NCR berkop · kalkulator dan aturan sebagai alat bantu</p></div>
   <nav class="tabs" role="tablist" aria-label="Mode">
-    <button role="tab" id="tab-calc" aria-selected="true">Kalkulator</button>
-    <button role="tab" id="tab-rules" aria-selected="false">Cari aturan</button>
-    <button role="tab" id="tab-form" aria-selected="false">SOR / NCR</button>
+    <button role="tab" id="tab-form" aria-selected="true">SOR / NCR</button>
+    <button role="tab" id="tab-calc" aria-selected="false">Kalkulator</button>
+    <button role="tab" id="tab-rules" aria-selected="false">Aturan</button>
   </nav>
 </div></header>
 <main class="wrap">
-  <section id="v-calc" class="cols">
+  <section id="v-calc" class="cols" hidden>
     <aside id="side" class="panel">
       <input id="q" class="search" type="search" placeholder="Cari: selimut, lewatan, sand cone…" aria-label="Cari kalkulator">
       <div id="chips" class="chips" role="group" aria-label="Disiplin"></div>
@@ -193,21 +193,26 @@ input[type=file]{font-size:13px;max-width:100%}
     <div id="rules" class="rules"></div>
     <p class="legend"><b>H</b> Hold: pekerjaan berikutnya tidak boleh mulai sebelum BA. <b>W</b> Witness: QC hadir. <b>R</b> Review: verifikasi rekaman. <b>S</b> Surveillance: pemantauan acak. Tanda (†) = nilai tipikal yang harus ditetapkan di spesifikasi/MSRA proyek.</p>
   </section>
-  <section id="v-form" class="panel fm" hidden>
+  <section id="v-form" class="panel fm">
     <p class="eyebrow">SE-QC-FRM-SOR-001 · SE-QC-FRM-NCR-001</p>
     <h2 id="fm-h">Site Observation Report</h2>
-    <p class="desc">Isian di bawah menjadi PDF berkop Siemens Energy. Bagian subkontraktor, disposisi dan penutupan dibiarkan kosong untuk diisi dan ditandatangani.</p>
+    <p class="desc">Pilih pekerjaan, nomor dokumennya terisi sendiri. Lengkapi temuan, lalu unduh PDF berkop Siemens Energy. Temuan hasil ukur bisa dihitung dulu di tab Kalkulator.</p>
     <form id="fmf" novalidate>
       <div class="fields">
+        <div class="fld wide"><label for="fm-work">Pekerjaan</label><div class="inp"><select id="fm-work"></select></div><span class="hint">Mengisi subkontraktor, gambar, MSRA, ITP dan material approval dari daftar. Kolom kosong berarti nomornya belum ada di daftar.</span></div>
         <div class="fld"><label for="fm-type">Jenis dokumen</label><div class="inp"><select id="fm-type" data-f="type"><option value="SOR">SOR — Site Observation Report</option><option value="NCR">NCR — Non-Conformance Report</option></select></div></div>
-        <div class="fld"><label for="fm-no">Nomor dokumen</label><div class="inp"><input id="fm-no" data-f="no" type="text" placeholder="mis. SOR-CSA-014" autocomplete="off"></div></div>
+        <div class="fld"><label for="fm-no">Nomor dokumen</label><div class="inp"><input id="fm-no" data-f="no" type="text" placeholder="mis. SOR-CSA-014" autocomplete="off"></div><span class="hint" id="no-hint"></span></div>
         <div class="fld"><label for="fm-date">Tanggal</label><div class="inp"><input id="fm-date" data-f="date" type="text" autocomplete="off"></div></div>
         <div class="fld"><label for="fm-project">Proyek</label><div class="inp"><input id="fm-project" data-f="project" type="text" autocomplete="off"></div></div>
         <div class="fld"><label for="fm-loc">Lokasi, area, grid</label><div class="inp"><input id="fm-loc" data-f="loc" type="text" autocomplete="off"></div></div>
         <div class="fld"><label for="fm-sub">Subkontraktor</label><div class="inp"><input id="fm-sub" data-f="sub" type="text" autocomplete="off"></div></div>
-        <div class="fld"><label for="fm-scope">Lingkup pekerjaan</label><div class="inp"><input id="fm-scope" data-f="scope" type="text" autocomplete="off"></div></div>
-        <div class="fld"><label for="fm-dwg">Gambar &amp; dokumen acuan (nomor + revisi)</label><div class="inp"><input id="fm-dwg" data-f="dwg" type="text" autocomplete="off"></div></div>
-        <div class="fld"><label for="fm-itp">ITP / IR acuan</label><div class="inp"><input id="fm-itp" data-f="itp" type="text" autocomplete="off"></div></div>
+        <div class="fld"><label for="fm-scope">Nama pekerjaan</label><div class="inp"><input id="fm-scope" data-f="scope" type="text" autocomplete="off"></div></div>
+        <div class="fld"><label for="fm-dwg">Gambar AFC (nomor + revisi)</label><div class="inp"><input id="fm-dwg" data-f="dwg" type="text" autocomplete="off"></div></div>
+        <div class="fld"><label for="fm-msra">MSRA (nomor + revisi)</label><div class="inp"><input id="fm-msra" data-f="msra" type="text" autocomplete="off"></div></div>
+        <div class="fld"><label for="fm-itp">ITP (nomor + revisi)</label><div class="inp"><input id="fm-itp" data-f="itp" type="text" autocomplete="off"></div></div>
+        <div class="fld wide"><label for="fm-mar">Material approval (MAR)</label><div class="inp"><input id="fm-mar" data-f="mar" type="text" autocomplete="off"></div></div>
+        <div class="fld wide"><div class="tools" style="margin:0"><button class="btn" id="reg-save" type="button">Simpan nomor ini ke daftar</button><button class="btn" id="reg-del" type="button">Hapus pekerjaan dari daftar</button><span class="copied" id="reg-msg" role="status"></span></div></div>
+        <div class="fld"><label for="fm-ir">Nomor IR</label><div class="inp"><input id="fm-ir" data-f="ir" type="text" autocomplete="off"></div></div>
         <div class="fld"><label for="fm-tipe">Tipe titik inspeksi</label><div class="inp"><select id="fm-tipe" data-f="tipe"><option value="">—</option><option value="H">H — Hold</option><option value="W">W — Witness</option><option value="R">R — Review</option><option value="S">S — Surveillance</option></select></div></div>
         <div class="fld"><label for="fm-kelas">Klasifikasi</label><div class="inp"><select id="fm-kelas" data-f="kelas"><option value="">— belum dipilih —</option><option>Minor</option><option>Major</option><option>Critical</option></select></div></div>
         <div class="fld" id="w-sorRef"><label for="fm-sorRef">SOR terkait (bila eskalasi)</label><div class="inp"><input id="fm-sorRef" data-f="sorRef" type="text" autocomplete="off"></div></div>
@@ -228,7 +233,7 @@ input[type=file]{font-size:13px;max-width:100%}
   </section>
 </main>
 <footer class="wrap">
-  <p>Alat bantu skrining lapangan. Nilai dan klausul diambil dari Pedoman Mutu Pekerjaan CSA &amp; UGC (PT Siemens Energy Indonesia, Edisi 2026). Kontrak, gambar AFC dan spesifikasi proyek selalu didahulukan.</p>
+  <p>Kalkulator dan aturan adalah alat bantu skrining. Nilai dan klausul diambil dari Pedoman Mutu Pekerjaan CSA &amp; UGC (PT Siemens Energy Indonesia, Edisi 2026). Kontrak, gambar AFC dan spesifikasi proyek selalu didahulukan.</p>
   <p>Nilai bertanda † adalah nilai tipikal dan bisa diubah di kolom isian. Disposisi teknis ketidaksesuaian diputuskan EOR/MK, bukan QC.</p>
 </footer>
 <script>/* jsPDF 2.5.1, MIT License, github.com/parallax/jsPDF */
@@ -1412,7 +1417,8 @@ function buildFormPdf(JsPDF,d,A){
   if(!ncr){
     sec('1.  GENERAL INFORMATION  /  INFORMASI UMUM','SEI QC');
     kv([[['Date / Tanggal',d.date],['Location, area, grid / Lokasi',d.loc],['Subcontractor / Subkontraktor',d.sub]],
-        [['Scope / Lingkup pekerjaan',d.scope],['Drawing & doc. ref. / Gambar & dokumen acuan',d.dwg],['ITP / IR ref. & point type / Tipe titik',[d.itp,d.tipe].filter(Boolean).join('  ·  ')]]]);
+        [['Work / Pekerjaan',d.scope],['Drawing no. & rev. / Gambar (AFC)',d.dwg],['MSRA no. & rev.',d.msra]],
+        [['ITP no.',d.itp],['IR no. & point type / No. IR & tipe titik',[d.ir,d.tipe].filter(Boolean).join('  ·  ')],['Material approval (MAR)',d.mar]]]);
     sec('2.  CLASSIFICATION  /  KLASIFIKASI','SEI QC');
     checks('Severity / Tingkat',[['Minor',K==='Minor'],['Major',K==='Major'],['Critical',K==='Critical']],'Critical: pekerjaan terkait berhenti sampai disposisi.  Major: lanjutan pada elemen ditahan.  Minor: diperbaiki sebelum BA ditandatangani.');
     sec('3.  DESCRIPTION OF OBSERVATION  /  URAIAN PENGAMATAN','SEI QC');
@@ -1434,7 +1440,8 @@ function buildFormPdf(JsPDF,d,A){
     part('PART A — COMPLETED BY SEI QC  /  DIISI QC SEI');
     sec('1.  IDENTIFICATION  /  IDENTIFIKASI');
     kv([[['Date / Tanggal',d.date],['Location, area, grid / Lokasi',d.loc],['Subcontractor / Subkontraktor',d.sub]],
-        [['Scope / Lingkup pekerjaan',d.scope],['Drawing & doc. ref. / Gambar & dokumen acuan',d.dwg],['ITP / IR ref. & point type / Tipe titik',[d.itp,d.tipe].filter(Boolean).join('  ·  ')]],
+        [['Work / Pekerjaan',d.scope],['Drawing no. & rev. / Gambar (AFC)',d.dwg],['MSRA no. & rev.',d.msra]],
+        [['ITP no.',d.itp],['IR no. & point type / No. IR & tipe titik',[d.ir,d.tipe].filter(Boolean).join('  ·  ')],['Material approval (MAR)',d.mar]],
         [['Related SOR No. / SOR terkait',d.sorRef],['Measuring instrument, serial no. & calibration cert. / Alat ukur & sertifikat kalibrasi',d.alat]]]);
     sec('2.  DESCRIPTION OF NON-CONFORMANCE  /  URAIAN KETIDAKSESUAIAN');
     block('Factual description + evidence / Deskripsi faktual + bukti',d.uraian,24);photos();
@@ -1682,11 +1689,35 @@ function summary(){const {c,R,vt,fol}=last,r=rawOf(c),L=[];
 
 /* formulir SOR / NCR */
 const today=()=>{const d=new Date(),m=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];return d.getDate()+' '+m[d.getMonth()]+' '+d.getFullYear();};
-const fm=Object.assign({type:'SOR',no:'',date:today(),project:'H3-GIS Data Center Project',loc:'',sub:'',scope:'',dwg:'',itp:'',tipe:'',kelas:'',sorRef:'',due:'',by:'',lead:'',alat:'',uraian:'',syarat:'',aksi:'',cap0:'',cap1:''},store.get('_form')||{});
+const MRK='PT Mitra Reka Konstruksi',GWK='PT Ghewantika Konstruksi',STL='DCI-SS-DR-S-101 (150 kV GIS Building); DCI-SS-DR-S-711 (20 kV Room)',MARC='DCI-SS-SP-C-334 / -335 (tulangan); DCI-SS-SP-C-301 / -302 (ready mix); DCI-SS-SP-C-333 (waterproofing admixture)';
+const FND='DCI-SS-S-100 Rev.0 (150 kV GIS); DCI-SS-S-102 Rev.1 (Trafo & firewall); DCI-SS-S-710 Rev.0 (20 kV)';
+const REG0=[
+ {n:'Bored pile',sub:'PT Acset Pondasi Indonusa',dwg:FND,msra:'',itp:'',mar:''},
+ {n:'Pile cap & pedestal',sub:MRK,dwg:FND,msra:'',itp:'DCI-SS-IP-C-811',mar:''},
+ {n:'Tie beam, slab & pondasi GIS (20 kV & 150 kV)',sub:MRK,dwg:'',msra:'DCI-SS-MS-C-220 Rev.01',itp:'',mar:MARC},
+ {n:'Cable trench, cable chamber & drainase precast (substation)',sub:MRK,dwg:'DCI-SS-C-106 Rev.0',msra:'DCI-SS-MS-C-219',itp:'DCI-SS-IP-C-812 Rev.01',mar:'Precast U-ditch & box culvert: Material Approval PT Amanah Jaya Beton'},
+ {n:'Jalan akses permanen',sub:MRK,dwg:'',msra:'DCI-SS-MS-C-217',itp:'',mar:''},
+ {n:'Anchor bolt & base plate',sub:GWK,dwg:STL,msra:'DCI-SS-MS-C-226 Rev.00',itp:'',mar:''},
+ {n:'Ereksi baja struktural (150 kV & 20 kV)',sub:GWK,dwg:STL,msra:'DCI-SS-MS-C-227 Rev.0',itp:'',mar:''},
+ {n:'Pondasi cable sealing end (CSE) 150 kV',sub:'',dwg:'',msra:'',itp:'',mar:''},
+ {n:'UGC Line A — HDD & open cut',sub:'PT KJA',dwg:'',msra:'DCI-UGC-MS-C-210',itp:'DCI-UGC-IP-C-806',mar:''},
+ {n:'UGC Line B — open cut & duct bank',sub:'PT Jatimulia Indonesia',dwg:'',msra:'',itp:'DCI-UGC-ITP-C-203 Rev.0',mar:'DCI-UGC-SP-C-310 Rev.2 (Conplast WP421)'},
+ {n:'UGC Line B — joint pit precast',sub:'PT KJA',dwg:'',msra:'DCI-UGC-MS-C-211 Rev.0',itp:'DCI-UGC-SP-C-829',mar:''},
+];
+const regU=Object.assign({items:{},del:[]},store.get('_reg')||{});
+function regList(){const m=new Map();REG0.forEach(e=>{if(!regU.del.includes(e.n))m.set(e.n,e);});Object.keys(regU.items).forEach(k=>m.set(k,regU.items[k]));return [...m.values()];}
+function renderWork(){const L=regList();$('#fm-work').innerHTML='<option value="">— pilih pekerjaan —</option>'+L.map(e=>`<option value="${esc(e.n)}"${e.n===fm.work?' selected':''}>${esc(e.n)}</option>`).join('');
+  const ln=(store.get('_lastno')||{})[fm.type];$('#no-hint').textContent=ln?'Terakhir diunduh: '+ln:'';}
+function pickWork(n){const e=regList().find(x=>x.n===n);fm.work=n;if(e)Object.assign(fm,{scope:e.n,sub:e.sub,dwg:e.dwg,msra:e.msra,itp:e.itp,mar:e.mar});saveFm();renderForm();}
+function regSave(){const n=(fm.scope||'').trim(),m=$('#reg-msg');if(!n){m.textContent='Isi nama pekerjaan dulu.';return;}
+  regU.items[n]={n,sub:fm.sub||'',dwg:fm.dwg||'',msra:fm.msra||'',itp:fm.itp||'',mar:fm.mar||''};regU.del=regU.del.filter(x=>x!==n);store.set('_reg',regU);fm.work=n;saveFm();renderForm();$('#reg-msg').textContent='Tersimpan di daftar perangkat ini.';}
+function regDel(){const n=fm.work,m=$('#reg-msg');if(!n){m.textContent='Pilih pekerjaan yang mau dihapus.';return;}
+  delete regU.items[n];if(REG0.some(e=>e.n===n)&&!regU.del.includes(n))regU.del.push(n);store.set('_reg',regU);fm.work='';saveFm();renderForm();$('#reg-msg').textContent='Dihapus dari daftar.';}
+const fm=Object.assign({type:'SOR',no:'',date:today(),project:'H3-GIS Data Center Project',work:'',msra:'',mar:'',ir:'',loc:'',sub:'',scope:'',dwg:'',itp:'',tipe:'',kelas:'',sorRef:'',due:'',by:'',lead:'',alat:'',uraian:'',syarat:'',aksi:'',cap0:'',cap1:''},store.get('_form')||{});
 const photos=[null,null];
 function saveFm(){store.set('_form',fm);}
 function renderForm(){const n=fm.type==='NCR';$('#fm-h').textContent=n?'Non-Conformance Report':'Site Observation Report';
-  document.querySelectorAll('#fmf [data-f]').forEach(e=>{e.value=fm[e.dataset.f]||'';});
+  document.querySelectorAll('#fmf [data-f]').forEach(e=>{e.value=fm[e.dataset.f]||'';});renderWork();$('#reg-msg').textContent='';
   $('#w-sorRef').hidden=!n;$('#w-due').hidden=n;$('#l-aksi').textContent=n?'Status pekerjaan & pengendalian sementara':'Tindakan yang diminta';$('#fm-msg').textContent='';$('#fm-fb').innerHTML='';}
 function prefill(type){const {c,R}=last,r=rawOf(c),bad=R.rows.filter(x=>x.ok===false),U=[],S=[];
   U.push(`Pemeriksaan: ${c.title} (${c.ref}${c.gbr?' · '+c.gbr:''}).`,'','Temuan:');
@@ -1708,10 +1739,11 @@ function loadPhoto(i,file){if(!file){photos[i]=null;return;}const rd=new FileRea
     im.onerror=()=>{$('#fm-msg').textContent='Foto tidak terbaca. Pilih berkas JPG atau PNG.';};im.src=rd.result;};rd.readAsDataURL(file);}
 function formData(){return Object.assign({},fm,{photos:[0,1].map(i=>photos[i]?Object.assign({cap:fm['cap'+i]},photos[i]):{cap:fm['cap'+i]})});}
 function formText(){const n=fm.type==='NCR',L=[];L.push(n?'NON-CONFORMANCE REPORT (SE-QC-FRM-NCR-001)':'SITE OBSERVATION REPORT (SE-QC-FRM-SOR-001)');
-  [['No.',fm.no],['Tanggal',fm.date],['Proyek',fm.project],['Lokasi',fm.loc],['Subkontraktor',fm.sub],['Lingkup',fm.scope],['Gambar/dokumen',fm.dwg],['ITP/IR',[fm.itp,fm.tipe].filter(Boolean).join(' · ')],['Klasifikasi',fm.kelas],['SOR terkait',n?fm.sorRef:''],['Alat ukur',fm.alat]].forEach(a=>{if(a[1])L.push(a[0]+': '+a[1]);});
+  [['No.',fm.no],['Tanggal',fm.date],['Proyek',fm.project],['Lokasi',fm.loc],['Subkontraktor',fm.sub],['Pekerjaan',fm.scope],['Gambar',fm.dwg],['MSRA',fm.msra],['ITP',fm.itp],['IR',[fm.ir,fm.tipe].filter(Boolean).join(' · ')],['MAR',fm.mar],['Klasifikasi',fm.kelas],['SOR terkait',n?fm.sorRef:''],['Alat ukur',fm.alat]].forEach(a=>{if(a[1])L.push(a[0]+': '+a[1]);});
   L.push('','URAIAN',fm.uraian,'','PERSYARATAN',fm.syarat,'',n?'STATUS PEKERJAAN':'TINDAKAN YANG DIMINTA',fm.aksi);if(!n&&fm.due)L.push('Batas waktu: '+fm.due);if(fm.by)L.push('','QC Inspector: '+fm.by);return L.join('\n');}
 function copyText(txt,okEl,fbEl){const fb=()=>{fbEl.innerHTML='<textarea class="fallback" readonly></textarea>';const ta=fbEl.querySelector('textarea');ta.value=txt;ta.focus();ta.select();};
   try{navigator.clipboard.writeText(txt).then(()=>{okEl.hidden=false;okEl.textContent='Tersalin.';},fb);}catch(err){fb();}}
+const noteNo=()=>{if(!fm.no)return;const l=store.get('_lastno')||{};l[fm.type]=fm.no;store.set('_lastno',l);renderWork();};
 const pdfName=()=>((fm.no||fm.type)+'_'+fm.date).replace(/[^A-Za-z0-9._-]+/g,'-')+'.pdf';
 async function dlPdf(share){const msg=$('#fm-msg');msg.textContent='Menyiapkan PDF…';
   try{if(!window.jspdf){msg.textContent='Pustaka PDF belum termuat. Periksa koneksi internet lalu muat ulang halaman.';return;}
@@ -1721,9 +1753,9 @@ async function dlPdf(share){const msg=$('#fm-msg');msg.textContent='Menyiapkan P
       msg.textContent='Perangkat ini tidak bisa membagikan file dari halaman. Pakai Unduh PDF.';return;}
     if(window.claude&&window.claude.use){const dl=await window.claude.use('downloads');
       if(!dl){msg.textContent='Fitur unduh ditolak oleh tampilan ini. Perbarui aplikasi Claude atau pakai versi index.html di browser.';return;}
-      await dl.save({filename:name,data:blob});msg.textContent='PDF tersimpan: '+name;return;}
+      await dl.save({filename:name,data:blob});noteNo();msg.textContent='PDF tersimpan: '+name;return;}
     const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);
-    msg.textContent='PDF diunduh: '+name+'. Cek folder Download.';}
+    noteNo();msg.textContent='PDF diunduh: '+name+'. Cek folder Download.';}
   catch(e){const c=e&&e.code;if(e&&e.name==='AbortError'){msg.textContent='Batal dibagikan.';return;}msg.textContent=c==='declined'?'Unduhan dibatalkan.':c==='rate_limited'?'Masih ada permintaan unduh yang terbuka. Coba lagi sebentar.':'PDF gagal dibuat'+(e&&e.message?': '+e.message:'.');}}
 
 /* aturan */
@@ -1735,7 +1767,7 @@ function renderRules(){const q=$('#rq').value.trim().toLowerCase(),s=$('#rs').va
    ${c?`<button class="btn" data-open="${c.id}">Hitung: ${esc(c.title)}</button>`:''}</div>`;}).join('')||'<p class="none">Tidak ada kriteria yang cocok.</p>';}
 
 /* navigasi */
-function show(){const h=decodeURIComponent(location.hash.slice(1));const rules=h==='aturan',form=h==='sor-ncr';
+function show(){const h=decodeURIComponent(location.hash.slice(1));const rules=h==='aturan',form=h===''||h==='sor-ncr';
   $('#v-calc').hidden=rules||form;$('#v-rules').hidden=!rules;$('#v-form').hidden=!form;
   $('#tab-calc').setAttribute('aria-selected',!rules&&!form);$('#tab-rules').setAttribute('aria-selected',rules);$('#tab-form').setAttribute('aria-selected',form);
   if(form){document.body.classList.remove('sel');renderForm();return;}
@@ -1748,7 +1780,9 @@ function show(){const h=decodeURIComponent(location.hash.slice(1));const rules=h
 function go(h){if(location.hash.slice(1)===h)show();else location.hash=h;}
 
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
-  if(t.id==='tab-calc')go(st.cur||'');
+  if(t.id==='tab-calc')go(st.cur||'kalkulator');
+  else if(t.id==='reg-save')regSave();
+  else if(t.id==='reg-del')regDel();
   else if(t.id==='tab-rules')go('aturan');
   else if(t.id==='tab-form')go('sor-ncr');
   else if(t.id==='b-sor'||t.id==='b-ncr'){prefill(t.id==='b-ncr'?'NCR':'SOR');go('sor-ncr');window.scrollTo(0,0);}
@@ -1759,7 +1793,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   else if(t.dataset.c){st.cat=t.dataset.c;renderChips();renderList();}
   else if(t.dataset.id){go(t.dataset.id);window.scrollTo(0,0);}
   else if(t.dataset.open){go(t.dataset.open);window.scrollTo(0,0);}
-  else if(t.id==='back'){st.cur=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search);document.body.classList.remove('sel');renderList();}
+  else if(t.id==='back'){st.cur=null;try{history.replaceState(null,'','#kalkulator');}catch(err){}document.body.classList.remove('sel');renderList();}
   else if(t.id==='b-ex'){const c=byId[st.cur];st.raw[c.id]=defaults(c);store.set(c.id,st.raw[c.id]);renderDetail();}
   else if(t.id==='b-cl'){const c=byId[st.cur],r=rawOf(c);c.inputs.forEach(i=>{if(i.t!=='s'&&!i.dg)r[i.id]='';});store.set(c.id,r);renderDetail();}
   else if(t.id==='b-cp'){copyText(summary(),$('#cp-ok'),$('#cp-fb'));}
@@ -1771,6 +1805,7 @@ document.addEventListener('input',e=>{const t=e.target;
   if(t.dataset&&t.dataset.i&&t.tagName!=='SELECT'){const c=byId[st.cur],r=rawOf(c);r[t.dataset.i]=t.value;store.set(c.id,r);compute();}});
 document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='rs'){renderRules();return;}
+  if(t.id==='fm-work'){pickWork(t.value);return;}
   if(t.dataset&&t.dataset.p){loadPhoto(+t.dataset.p,t.files&&t.files[0]);return;}
   if(t.dataset&&t.dataset.f){fm[t.dataset.f]=t.value;saveFm();if(t.dataset.f==='type')renderForm();return;}
   if(t.tagName==='SELECT'&&t.dataset.i){const c=byId[st.cur],r=rawOf(c);r[t.dataset.i]=t.value;
