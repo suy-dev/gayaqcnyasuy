@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex">
+<title>Tracker Kompetensi CEBOK3</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14.5' fill='%231d1d1f'/%3E%3Cpath fill='%23fff' d='M14 44h8v6h-8zM28 32h8v18h-8zM42 18h8v32h-8z'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff;--bg2:#f5f5f7;--card:#fff;--ink:#1d1d1f;--sub:#6e6e73;--faint:#86868b;--line:rgba(0,0,0,.1);--line2:rgba(0,0,0,.06);--glass:rgba(255,255,255,.72);--r:14px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--bg2:#1c1c1e;--card:#1c1c1e;--ink:#f5f5f7;--sub:#a1a1a6;--faint:#8e8e93;--line:rgba(255,255,255,.14);--line2:rgba(255,255,255,.08);--glass:rgba(22,22,23,.72);color-scheme:dark}
+  body{background:#000}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg2);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+a{color:inherit;text-underline-offset:3px}
+h1{font-size:28px;line-height:1.1;letter-spacing:-.02em;margin:6px 0 8px;font-weight:700}
+h2{font-size:17px;letter-spacing:-.01em;margin:0;font-weight:600}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--sub);margin:0;font-weight:600}
+p{margin:0}
+.muted{color:var(--sub)}.sm{font-size:13px}.fine{font-size:12.5px;color:var(--faint)}
+.top{position:sticky;top:0;z-index:10;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line2);padding:10px max(16px,env(safe-area-inset-left))}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:760px;margin:0 auto}
+.brand{min-width:0}
+.bt{font-weight:650;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bs{font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bs a{text-decoration:none}.bs a:hover{text-decoration:underline}
+.acts{display:flex;align-items:center;gap:8px;flex:none}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px calc(48px + env(safe-area-inset-bottom))}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:980px;padding:9px 18px;font-weight:500;cursor:pointer;transition:transform .1s,opacity .2s}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.45}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.sm{padding:6px 14px;font-size:13px}
+.link{border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 0;font-size:13px}
+.pill{display:inline-block;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:980px;padding:3px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill.full{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill.dim{color:var(--sub);font-weight:500}
+label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--sub);font-weight:500}
+input,textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-size:16px;min-width:0;width:100%}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+textarea{resize:vertical;min-height:72px}
+.note{background:var(--card);border-radius:var(--r);padding:14px 16px;margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.note[hidden]{display:none}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.kpi{background:var(--card);border-radius:var(--r);padding:16px 14px}
+.kpi:first-child{background:var(--ink);color:var(--bg)}
+.kpi:first-child .kt{color:inherit;opacity:.75}
+.kn{font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.kn small{font-size:17px;font-weight:600;opacity:.6;letter-spacing:0}
+.kt{font-size:13px;color:var(--sub);margin-top:6px}
+.sec{margin-top:24px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 4px 8px}
+.paths{background:var(--card);border-radius:var(--r);padding:4px 16px}
+.pr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 0;border-bottom:1px solid var(--line2)}
+.pr:last-child{border-bottom:0}
+.pn{font-weight:600}.pn span{font-weight:400;color:var(--sub)}
+.pv{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.meter{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line2);overflow:hidden;margin-top:5px}
+.meter i{display:block;height:100%;background:var(--ink);border-radius:3px;transition:width .3s}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin:0 -16px;padding-left:16px;padding-right:16px}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:980px;padding:7px 13px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{list-style:none;margin:0;padding:0;background:var(--card);border-radius:var(--r);overflow:hidden}
+.oc{padding:14px 16px;border-bottom:1px solid var(--line2)}
+.oc:last-child{border-bottom:0}
+.oh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.on{font-weight:600;letter-spacing:-.01em}
+.dom{margin-top:10px}
+.dl{font-size:12px;color:var(--sub);font-weight:500;margin-bottom:6px}
+.steps{display:flex;gap:6px}
+.st{flex:1;max-width:76px;min-height:48px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:5px 2px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;transition:transform .1s,background .15s,color .15s}
+.st:active{transform:scale(.95)}
+.st b{font-size:16px;font-weight:650;font-variant-numeric:tabular-nums}
+.st small{font-size:10.5px;font-weight:600;letter-spacing:.03em;color:var(--sub);margin-top:2px}
+.st.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.st.on small{color:inherit;opacity:.7}
+.cap{font-size:12.5px;color:var(--sub);margin-top:7px}
+.cap b{color:var(--ink);font-weight:600}
+.nt{margin-top:6px}
+.nt textarea{margin-top:4px;font-size:15px}
+.empty{background:var(--card);border-radius:var(--r);padding:22px;color:var(--sub);text-align:center}
+details{background:var(--card);border-radius:var(--r);padding:0 16px}
+summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:20px;color:var(--sub)}
+details[open] summary::after{content:"\2212"}
+.lg{padding:0 0 14px;display:flex;flex-direction:column;gap:14px}
+.lg dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13.5px}
+.lg dt{font-weight:600;white-space:nowrap}.lg dd{margin:0;color:var(--sub)}
+.src{margin:22px 4px 0;line-height:1.5}
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:16px}
+.sheet{width:min(400px,100%);max-height:88vh;overflow:auto;background:var(--card);border-radius:20px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:12px}
+.shd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.x{border:0;background:var(--line2);width:30px;height:30px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer;flex:none}
+.err{font-size:13px;font-weight:600;border:1px solid var(--ink);border-radius:10px;padding:8px 10px}
+.err:empty{display:none}
+@media (max-width:480px){.wrap{padding:14px 12px calc(48px + env(safe-area-inset-bottom))}h1{font-size:25px}.kn{font-size:28px}.oc{padding:13px 14px}.chips{margin:0 -12px;padding-left:12px;padding-right:12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.top,.chips,.note,.link,details{display:none!important}body{background:#fff}.st{min-height:34px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div class="brand">
+      <div class="bt">Tracker Kompetensi CEBOK3</div>
+      <div class="bs"><a href="index.html">QC Butuh Ini Uhuy</a> · <a href="tracker.html">QAQC Tracker</a></div>
+    </div>
+    <div class="acts">
+      <span class="pill dim" id="sync" role="status" aria-live="polite">Lokal</span>
+      <button class="btn sm" id="acct" hidden>Masuk</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Sudah sampai mana kompetensi saya?</h1>
+  <p class="muted">21 outcome Civil Engineering Body of Knowledge edisi 3 (ASCE). Ketuk angka level tertinggi yang sudah kamu capai di tiap outcome. Kotak paling kanan adalah target untuk praktik profesional.</p>
+
+  <div class="note" id="banner" hidden></div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="kn" id="k1"></div><div class="kt">Outcome sudah di target</div></div>
+    <div class="kpi"><div class="kn" id="k2"></div><div class="kt">Level tercapai dari seluruh target</div></div>
+  </div>
+
+  <section class="sec" aria-labelledby="hp">
+    <div class="sh"><h3 id="hp">Progres per jalur</h3></div>
+    <div class="paths" id="paths"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="ho">
+    <div class="sh"><h3 id="ho">Outcome</h3></div>
+    <div class="chips" id="chips" role="group" aria-label="Saring outcome"></div>
+    <div id="lists"></div>
+  </section>
+
+  <section class="sec">
+    <details>
+      <summary>Arti level dan jalur</summary>
+      <div class="lg">
+        <div><h3>Jalur pencapaian</h3><dl id="lgPath"></dl></div>
+        <div><h3>Level kognitif (yang kamu tahu dan bisa kerjakan)</h3><dl id="lgCog"></dl></div>
+        <div><h3>Level afektif (sikap dan nilai yang kamu pegang)</h3><dl id="lgAff"></dl></div>
+      </div>
+    </details>
+  </section>
+
+  <p class="fine src">Nama outcome, level target dan jalur mengikuti <i>Civil Engineering Body of Knowledge: Preparing the Future Civil Engineer</i>, Third Edition (ASCE, 2019), Tabel F-5 dan F-6. Uraian rubrik tiap level ada di bukunya: <a href="https://doi.org/10.1061/9780784415221" rel="noopener">doi.org/10.1061/9780784415221</a>. Arti level di halaman ini adalah ringkasan sendiri, bukan kutipan. Halaman ini bukan produk ASCE.</p>
+  <p class="fine src"><button class="link" id="exp" style="padding:0;font-size:inherit">Unduh progres (JSON)</button> · <a href="docs/panduan-konek-supabase.pdf">Panduan konek Supabase (PDF)</a></p>
+</main>
+
+<div id="modal"></div>
+
+<script src="tracker-config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------------------------------------------------------------- data
+     Sumber: CEBOK3 Tabel F-5 (kognitif) dan F-6 (afektif).
+     cog / aff = jalur tiap level dari level 1 sampai level target.
+     Panjang array = level target outcome itu. */
+  var CATS = [
+    ['F', 'Foundational'],
+    ['E', 'Engineering Fundamentals'],
+    ['T', 'Technical'],
+    ['P', 'Professional']
+  ];
+  var OUT = [
+    { id: 'math',      cat: 'F', name: 'Mathematics',                            cog: ['UG', 'UG', 'UG'] },
+    { id: 'natsci',    cat: 'F', name: 'Natural Sciences',                       cog: ['UG', 'UG', 'UG'] },
+    { id: 'socsci',    cat: 'F', name: 'Social Sciences',                        cog: ['UG', 'UG', 'UG'] },
+    { id: 'human',     cat: 'F', name: 'Humanities',                             cog: ['UG', 'UG', 'UG'] },
+    { id: 'matsci',    cat: 'E', name: 'Materials Science',                      cog: ['UG', 'UG', 'UG'] },
+    { id: 'mech',      cat: 'E', name: 'Engineering Mechanics',                  cog: ['UG', 'UG', 'UG'] },
+    { id: 'exper',     cat: 'E', name: 'Experimental Methods and Data Analysis', cog: ['UG', 'UG', 'UG', 'PG'] },
+    { id: 'critical',  cat: 'E', name: 'Critical Thinking and Problem Solving',  cog: ['UG', 'UG', 'UG', 'ME', 'ME'] },
+    { id: 'pm',        cat: 'T', name: 'Project Management',                     cog: ['UG', 'UG', 'ME'] },
+    { id: 'econ',      cat: 'T', name: 'Engineering Economics',                  cog: ['UG', 'UG', 'ME'] },
+    { id: 'risk',      cat: 'T', name: 'Risk and Uncertainty',                   cog: ['UG', 'UG', 'UG', 'ME'] },
+    { id: 'breadth',   cat: 'T', name: 'Breadth in Civil Engineering Areas',     cog: ['UG', 'UG', 'UG', 'ME'] },
+    { id: 'design',    cat: 'T', name: 'Design',                                 cog: ['UG', 'UG', 'UG', 'ME', 'ME'] },
+    { id: 'depth',     cat: 'T', name: 'Depth in a Civil Engineering Area',      cog: ['UG', 'UG', 'PG', 'PG', 'ME'] },
+    { id: 'sustain',   cat: 'T', name: 'Sustainability',                         cog: ['UG', 'UG', 'UG', 'ME'],       aff: ['UG', 'UG', 'ME', 'SD'] },
+    { id: 'comm',      cat: 'P', name: 'Communication',                          cog: ['UG', 'UG', 'UG', 'ME', 'ME'], aff: ['UG', 'UG', 'ME', 'SD'] },
+    { id: 'team',      cat: 'P', name: 'Teamwork and Leadership',                cog: ['UG', 'UG', 'UG', 'ME', 'ME'], aff: ['UG', 'UG', 'ME', 'SD'] },
+    { id: 'lifelong',  cat: 'P', name: 'Lifelong Learning',                      cog: ['UG', 'UG', 'UG', 'ME', 'ME'], aff: ['UG', 'UG', 'ME', 'SD'] },
+    { id: 'attitude',  cat: 'P', name: 'Professional Attitudes',                 cog: ['UG', 'UG', 'ME', 'ME'],       aff: ['UG', 'UG', 'ME', 'SD'] },
+    { id: 'profresp',  cat: 'P', name: 'Professional Responsibilities',          cog: ['UG', 'UG', 'ME', 'ME', 'ME'], aff: ['UG', 'UG', 'ME', 'SD'] },
+    { id: 'ethics',    cat: 'P', name: 'Ethical Responsibilities',               cog: ['UG', 'UG', 'ME', 'ME', 'ME'], aff: ['UG', 'UG', 'ME', 'ME', 'SD'] }
+  ];
+  var LV = {
+    c: [
+      ['Remember', 'ingat fakta, istilah dan rumusnya'],
+      ['Comprehend', 'paham, bisa menjelaskan dengan kata sendiri'],
+      ['Apply', 'bisa memakainya di kasus nyata'],
+      ['Analyze', 'bisa mengurai masalah jadi bagian-bagiannya'],
+      ['Synthesize', 'bisa merangkai bagian jadi solusi baru'],
+      ['Evaluate', 'bisa menilai dan memutuskan dengan dasar yang jelas']
+    ],
+    a: [
+      ['Receive', 'sadar dan mau memperhatikan'],
+      ['Respond', 'ikut terlibat dan menjalankan'],
+      ['Value', 'yakin bahwa ini penting'],
+      ['Organize', 'bisa menata prioritas saat nilai berbenturan'],
+      ['Characterize', 'sudah jadi watak sehari-hari']
+    ]
+  };
+  var PATH = {
+    UG: ['Sarjana', 'pendidikan S1 teknik sipil'],
+    PG: ['Pascasarjana', 'pendidikan setara S2'],
+    ME: ['Pengalaman dengan mentor', 'kerja awal karier di bawah bimbingan insinyur profesional'],
+    SD: ['Pengembangan diri', 'belajar mandiri, mengamati dan merefleksi']
+  };
+  var DOMS = [['c', 'cog', 'Kognitif'], ['a', 'aff', 'Afektif']];
+  var BY_ID = {};
+  OUT.forEach(function (o) { BY_ID[o.id] = o; });
+
+  /* --------------------------------------------------------------- state */
+  var KEY = 'cebok:v1';
+  var S = { rows: {}, dirty: {}, owner: null };
+  var ui = { filter: 'all', open: {} };
+  var db = null, session = null, syncState = 'local', syncMsg = '';
+  var pushTimer = null, pushing = false, lastPull = 0;
+
+  function loadLocal() {
+    try {
+      var j = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (j && typeof j === 'object' && j.rows) {
+        S.rows = {}; S.dirty = {};
+        Object.keys(j.rows).forEach(function (k) {
+          var r = clean(k, j.rows[k]);
+          if (r) S.rows[k] = r;
+        });
+        Object.keys(j.dirty || {}).forEach(function (k) { if (S.rows[k]) S.dirty[k] = 1; });
+        S.owner = typeof j.owner === 'string' ? j.owner : null;
+      }
+    } catch (e) { /* data lokal rusak: mulai kosong */ }
+  }
+  function saveLocal() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* mode privat: tetap jalan di memori */ }
+  }
+  function target(key) {
+    var p = key.split(':'), o = BY_ID[p[0]];
+    if (!o) return 0;
+    var arr = p[1] === 'c' ? o.cog : p[1] === 'a' ? o.aff : null;
+    return arr ? arr.length : 0;
+  }
+  function clean(key, r) {
+    var t = target(key);
+    if (!t || !r) return null;
+    var lv = Math.max(0, Math.min(t, parseInt(r.level, 10) || 0));
+    var at = typeof r.at === 'string' && !isNaN(Date.parse(r.at)) ? r.at : new Date(0).toISOString();
+    return { level: lv, note: String(r.note || '').slice(0, 2000), at: at };
+  }
+  function row(key) { return S.rows[key] || { level: 0, note: '', at: '' }; }
+  function setRow(key, patch) {
+    var r = row(key);
+    S.rows[key] = clean(key, {
+      level: patch.level != null ? patch.level : r.level,
+      note: patch.note != null ? patch.note : r.note,
+      at: new Date().toISOString()
+    });
+    S.dirty[key] = 1;
+    saveLocal();
+    schedulePush();
+  }
+
+  /* ----------------------------------------------------------------- dom */
+  function h(tag, attrs) {
+    var el = document.createElement(tag), i, k;
+    if (attrs) for (k in attrs) {
+      if (attrs[k] == null || attrs[k] === false) continue;
+      if (k === 'class') el.className = attrs[k];
+      else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), attrs[k]);
+      else if (k === 'text') el.textContent = attrs[k];
+      else el.setAttribute(k, attrs[k] === true ? '' : attrs[k]);
+    }
+    for (i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c == null || c === false) continue;
+      el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    }
+    return el;
+  }
+  function $(id) { return document.getElementById(id); }
+  function fill(el, nodes) { el.textContent = ''; nodes.forEach(function (n) { if (n) el.appendChild(n); }); }
+
+  /* --------------------------------------------------------------- stats */
+  function outcomeDone(o) {
+    return DOMS.every(function (d) { return !o[d[1]] || row(o.id + ':' + d[0]).level >= o[d[1]].length; });
+  }
+  function stats() {
+    var st = { done: 0, got: 0, all: 0, path: { UG: [0, 0], PG: [0, 0], ME: [0, 0], SD: [0, 0] }, cat: {} };
+    OUT.forEach(function (o) {
+      var ok = outcomeDone(o);
+      if (ok) st.done++;
+      st.cat[o.cat] = st.cat[o.cat] || [0, 0];
+      st.cat[o.cat][1]++;
+      if (ok) st.cat[o.cat][0]++;
+      DOMS.forEach(function (d) {
+        var arr = o[d[1]];
+        if (!arr) return;
+        var lv = row(o.id + ':' + d[0]).level;
+        arr.forEach(function (p, i) {
+          st.all++; st.path[p][1]++;
+          if (i < lv) { st.got++; st.path[p][0]++; }
+        });
+      });
+    });
+    return st;
+  }
+
+  /* -------------------------------------------------------------- render */
+  function renderSummary() {
+    var st = stats();
+    fill($('k1'), [document.createTextNode(String(st.done)), h('small', { text: ' / ' + OUT.length })]);
+    fill($('k2'), [document.createTextNode(String(st.got)), h('small', { text: ' / ' + st.all })]);
+    fill($('paths'), Object.keys(PATH).map(function (p) {
+      var v = st.path[p], pct = v[1] ? Math.round(100 * v[0] / v[1]) : 0;
+      return h('div', { class: 'pr' },
+        h('div', { class: 'pn' }, p + ' ', h('span', { text: PATH[p][0] })),
+        h('div', { class: 'pv', text: v[0] + ' / ' + v[1] }),
+        h('div', { class: 'meter', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(v[1]), 'aria-valuenow': String(v[0]), 'aria-label': PATH[p][0] },
+          h('i', { style: 'width:' + pct + '%' })));
+    }));
+    var chips = [['all', 'Semua'], ['todo', 'Belum target ' + (OUT.length - st.done)]].concat(CATS.map(function (c) {
+      return [c[0], c[1] + ' ' + st.cat[c[0]][0] + '/' + st.cat[c[0]][1]];
+    }));
+    fill($('chips'), chips.map(function (c) {
+      return h('button', { class: 'chip' + (ui.filter === c[0] ? ' on' : ''), 'aria-pressed': String(ui.filter === c[0]), text: c[1],
+        onclick: function () { ui.filter = c[0]; renderSummary(); renderLists(); } });
+    }));
+  }
+
+  function caption(dom, arr, lv) {
+    var cap = h('div', { class: 'cap' });
+    if (lv === 0) {
+      cap.appendChild(document.createTextNode('Belum diisi. Mulai dari ' + LV[dom][0][0] + ': ' + LV[dom][0][1] + '.'));
+      return cap;
+    }
+    cap.appendChild(h('b', { text: 'Level ' + lv + ' ' + LV[dom][lv - 1][0] }));
+    cap.appendChild(document.createTextNode(': ' + LV[dom][lv - 1][1] + '. '));
+    cap.appendChild(document.createTextNode(lv >= arr.length ? 'Target tercapai.'
+      : 'Berikutnya ' + LV[dom][lv][0] + ' lewat ' + arr[lv] + '.'));
+    return cap;
+  }
+
+  function card(o) {
+    var done = outcomeDone(o);
+    var got = 0, all = 0;
+    DOMS.forEach(function (d) { if (o[d[1]]) { got += row(o.id + ':' + d[0]).level; all += o[d[1]].length; } });
+    var li = h('li', { class: 'oc', id: 'oc-' + o.id },
+      h('div', { class: 'oh' },
+        h('div', { class: 'on', text: o.name }),
+        h('span', { class: 'pill' + (done ? ' full' : ''), text: done ? 'Target' : got + ' / ' + all })));
+    var hasNote = false;
+    DOMS.forEach(function (d) {
+      var arr = o[d[1]];
+      if (!arr) return;
+      var key = o.id + ':' + d[0], r = row(key);
+      if (r.note) hasNote = true;
+      var steps = h('div', { class: 'steps', role: 'group', 'aria-label': o.name + ', ' + d[2] });
+      arr.forEach(function (p, i) {
+        var n = i + 1, on = n <= r.level;
+        steps.appendChild(h('button', {
+          class: 'st' + (on ? ' on' : ''), 'aria-pressed': String(on),
+          'aria-label': 'Level ' + n + ' ' + LV[d[0]][i][0] + ', jalur ' + p + (n === arr.length ? ', target' : ''),
+          onclick: function () {
+            setRow(key, { level: r.level === n ? n - 1 : n });
+            refresh(o);
+          }
+        }, h('b', { text: String(n) }), h('small', { text: p })));
+      });
+      li.appendChild(h('div', { class: 'dom' },
+        o.aff ? h('div', { class: 'dl', text: d[2] }) : null,
+        steps, caption(d[0], arr, r.level)));
+    });
+    var open = ui.open[o.id];
+    li.appendChild(h('button', {
+      class: 'link', 'aria-expanded': String(!!open),
+      text: open ? 'Tutup catatan' : (hasNote ? 'Lihat catatan bukti' : 'Tambah catatan bukti'),
+      onclick: function () { ui.open[o.id] = !open; refresh(o, true); }
+    }));
+    if (open) {
+      DOMS.forEach(function (d) {
+        if (!o[d[1]]) return;
+        var key = o.id + ':' + d[0], t;
+        var ta = h('textarea', {
+          maxlength: '2000', rows: '3',
+          placeholder: 'Contoh: proyek, mata kuliah, sertifikat atau pekerjaan yang jadi buktinya',
+          oninput: function () {
+            clearTimeout(t);
+            t = setTimeout(function () { setRow(key, { note: ta.value }); }, 500);
+          },
+          onblur: function () {
+            clearTimeout(t);
+            if (ta.value !== row(key).note) setRow(key, { note: ta.value });
+          }
+        });
+        ta.value = row(key).note;
+        li.appendChild(h('label', { class: 'nt' }, 'Bukti' + (o.aff ? ' ' + d[2].toLowerCase() : ''), ta));
+      });
+    }
+    return li;
+  }
+
+  function visible(o) {
+    if (ui.filter === 'all') return true;
+    if (ui.filter === 'todo') return !outcomeDone(o);
+    return o.cat === ui.filter;
+  }
+  function renderLists() {
+    var nodes = [];
+    CATS.forEach(function (c) {
+      var items = OUT.filter(function (o) { return o.cat === c[0] && visible(o); });
+      if (!items.length) return;
+      nodes.push(h('div', { class: 'sh', style: 'margin-top:16px' }, h('h2', { text: c[1] + ' Outcomes' })));
+      var ul = h('ul', { class: 'list' });
+      items.forEach(function (o) { ul.appendChild(card(o)); });
+      nodes.push(ul);
+    });
+    if (!nodes.length) nodes.push(h('div', { class: 'empty', style: 'margin-top:16px', text: 'Semua outcome sudah di target.' }));
+    fill($('lists'), nodes);
+  }
+  function refresh(o, focusNote) {
+    var old = $('oc-' + o.id);
+    if (old) {
+      var active = document.activeElement, idx = -1;
+      if (active && old.contains(active)) idx = Array.prototype.indexOf.call(old.querySelectorAll('button'), active);
+      var nu = card(o);
+      old.parentNode.replaceChild(nu, old);
+      if (focusNote && ui.open[o.id]) { var ta = nu.querySelector('textarea'); if (ta) ta.focus(); }
+      else if (idx >= 0) { var b = nu.querySelectorAll('button')[idx]; if (b) b.focus(); }
+    }
+    renderSummary();
+  }
+  function renderLegend() {
+    function dl(id, rows) {
+      var el = $(id);
+      rows.forEach(function (r) { el.appendChild(h('dt', { text: r[0] })); el.appendChild(h('dd', { text: r[1] })); });
+    }
+    dl('lgPath', Object.keys(PATH).map(function (p) { return [p, PATH[p][0] + ': ' + PATH[p][1]]; }));
+    dl('lgCog', LV.c.map(function (l, i) { return [(i + 1) + ' ' + l[0], l[1]]; }));
+    dl('lgAff', LV.a.map(function (l, i) { return [(i + 1) + ' ' + l[0], l[1]]; }));
+  }
+
+  /* ---------------------------------------------------------------- sync */
+  var SYNC_LABEL = { local: 'Lokal', out: 'Belum masuk', saving: 'Menyimpan', ok: 'Tersinkron', off: 'Offline', err: 'Gagal sinkron' };
+  function setSync(state, msg) {
+    syncState = state; syncMsg = msg || '';
+    var p = $('sync');
+    p.textContent = SYNC_LABEL[state];
+    p.className = 'pill' + (state === 'ok' ? ' full' : state === 'err' || state === 'off' ? '' : ' dim');
+    var acct = $('acct');
+    acct.hidden = !db;
+    acct.textContent = session ? (session.email || 'Akun').slice(0, 1).toUpperCase() : 'Masuk';
+    acct.setAttribute('aria-label', session ? 'Akun ' + (session.email || '') : 'Masuk');
+    var b = $('banner'), nodes = [];
+    if (state === 'local') {
+      nodes = [h('p', { class: 'sm', text: 'Progres tersimpan di perangkat ini saja. Sambungkan Supabase supaya tersimpan di akunmu dan sama di semua perangkat.' }),
+        h('p', { class: 'sm' }, h('a', { href: 'docs/panduan-konek-supabase.pdf', text: 'Buka panduan konek Supabase (PDF)' }))];
+    } else if (state === 'out') {
+      nodes = [h('p', { class: 'sm', text: 'Database sudah tersambung. Masuk dengan akun QAQC Tracker supaya progres tersimpan di akunmu. Sebelum masuk, isian tetap aman di perangkat ini.' })];
+    } else if (state === 'err' || state === 'off') {
+      nodes = [h('p', { class: 'sm', text: (syncMsg || 'Tidak bisa menghubungi database.') + ' Isian tetap tersimpan di perangkat ini dan dikirim lagi saat tersambung.' }),
+        h('p', {}, h('button', { class: 'btn sm', text: 'Coba lagi', onclick: function () { pull(true); } }))];
+    }
+    b.hidden = !nodes.length;
+    fill(b, nodes);
+  }
+  function errText(e) {
+    var m = (e && (e.message || e.error_description)) || String(e), c = e && e.code;
+    if (c === 'PGRST205' || c === '42P01' || /cebok_progress/.test(m) && /not find|does not exist|schema cache/i.test(m))
+      return 'Tabel cebok_progress belum ada. Jalankan supabase/cebok.sql di SQL Editor Supabase.';
+    if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return '';
+    return m;
+  }
+  function isOffline(e) { return navigator.onLine === false || /Failed to fetch|NetworkError|Load failed/i.test((e && e.message) || ''); }
+
+  function schedulePush() {
+    if (!db || !session) return;
+    setSync('saving');
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(push, 700);
+  }
+  async function push() {
+    if (!db || !session) return;
+    if (pushing) { clearTimeout(pushTimer); pushTimer = setTimeout(push, 700); return; }
+    var keys = Object.keys(S.dirty);
+    if (!keys.length) { setSync('ok'); return; }
+    pushing = true;
+    setSync('saving');
+    var sent = {};
+    var rows = keys.map(function (k) {
+      var p = k.split(':'), r = S.rows[k];
+      sent[k] = r.at;
+      return { user_id: session.userId, outcome: p[0], domain: p[1], level: r.level, note: r.note, updated_at: r.at };
+    });
+    try {
+      await db.upsert(rows);
+      keys.forEach(function (k) { if (S.rows[k] && S.rows[k].at === sent[k]) delete S.dirty[k]; });
+      S.owner = session.userId;
+      saveLocal();
+      pushing = false;
+      if (Object.keys(S.dirty).length) schedulePush(); else setSync('ok');
+    } catch (e) {
+      pushing = false;
+      setSync(isOffline(e) ? 'off' : 'err', errText(e));
+    }
+  }
+  async function pull(force) {
+    if (!db || !session) return;
+    if (!force && Date.now() - lastPull < 15000) return;
+    lastPull = Date.now();
+    setSync('saving');
+    try {
+      var remote = await db.load();
+      if (S.owner && S.owner !== session.userId) { S.rows = {}; S.dirty = {}; }
+      S.owner = session.userId;
+      (remote || []).forEach(function (r) {
+        var k = r.outcome + ':' + r.domain;
+        var inc = clean(k, { level: r.level, note: r.note, at: r.updated_at });
+        if (!inc) return;
+        var loc = S.rows[k];
+        if (!loc || Date.parse(inc.at) > Date.parse(loc.at)) { S.rows[k] = inc; delete S.dirty[k]; }
+        else if (Date.parse(inc.at) === Date.parse(loc.at)) delete S.dirty[k];
+      });
+      saveLocal();
+      if (!document.activeElement || document.activeElement.tagName !== 'TEXTAREA') renderLists();
+      renderSummary();
+      await push();
+    } catch (e) {
+      setSync(isOffline(e) ? 'off' : 'err', errText(e));
+    }
+  }
+
+  /* ---------------------------------------------------------------- auth */
+  function closeModal() { $('modal').textContent = ''; document.body.classList.remove('locked'); }
+  function openModal(title, body) {
+    var sheet = h('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
+      h('div', { class: 'shd' }, h('h2', { text: title }), h('button', { class: 'x', 'aria-label': 'Tutup', text: '\u00d7', onclick: closeModal })));
+    body.forEach(function (n) { sheet.appendChild(n); });
+    var scrim = h('div', { class: 'scrim', onclick: function (ev) { if (ev.target === scrim) closeModal(); } }, sheet);
+    fill($('modal'), [scrim]);
+    document.body.classList.add('locked');
+    var f = sheet.querySelector('input,button.btn');
+    if (f) f.focus();
+  }
+  function signInSheet() {
+    var email = h('input', { type: 'email', autocomplete: 'email', placeholder: 'nama@perusahaan.com', required: true });
+    var pw = h('input', { type: 'password', autocomplete: 'current-password', required: true });
+    var err = h('div', { class: 'err', role: 'alert' });
+    var go = h('button', { class: 'btn pri', type: 'submit', text: 'Masuk' });
+    var form = h('form', { style: 'display:flex;flex-direction:column;gap:12px', onsubmit: async function (ev) {
+      ev.preventDefault();
+      err.textContent = ''; go.disabled = true;
+      try { await db.signIn(email.value.trim(), pw.value); closeModal(); }
+      catch (e) {
+        err.textContent = /invalid login/i.test(e.message || '') ? 'Email atau sandi salah.'
+          : /not confirmed/i.test(e.message || '') ? 'Email belum dikonfirmasi. Cek kotak masukmu.'
+          : isOffline(e) ? 'Tidak ada sambungan internet.' : (e.message || 'Gagal masuk.');
+      }
+      go.disabled = false;
+    } }, h('label', null, 'Email', email), h('label', null, 'Sandi', pw), err, go);
+    openModal('Masuk', [
+      h('p', { class: 'sm muted', text: 'Pakai akun yang sama dengan QAQC Tracker. Kalau sudah masuk di sana, di sini ikut masuk otomatis.' }),
+      form,
+      h('p', { class: 'sm muted' }, 'Belum punya akun atau lupa sandi? ', h('a', { href: 'tracker.html', text: 'Buka QAQC Tracker' }), '.')
+    ]);
+  }
+  function accountSheet() {
+    openModal('Akun', [
+      h('p', { text: session.email || '' }),
+      h('p', { class: 'sm muted', text: 'Progres CEBOK3 tersimpan di akun ini. Keluar di sini juga mengeluarkan QAQC Tracker di perangkat ini.' }),
+      h('button', { class: 'btn', text: 'Keluar', onclick: async function () { try { await db.signOut(); } catch (e) { /* tetap tutup */ } closeModal(); } })
+    ]);
+  }
+  function onSession(s) {
+    var was = session && session.userId;
+    session = s;
+    if (!s) { setSync('out'); return; }
+    if (s.userId !== was) pull(true); else setSync(syncState === 'out' ? 'ok' : syncState);
+  }
+
+  function config() {
+    var c = window.QCT_CONFIG;
+    if (c && c.url && c.anonKey) return c;
+    try {
+      c = JSON.parse(localStorage.getItem('qct:cfg') || 'null');
+      if (c && c.url && c.anonKey) return c;
+    } catch (e) { /* abaikan */ }
+    return null;
+  }
+  function makeDb(cfg) {
+    var c = window.supabase.createClient(cfg.url, cfg.anonKey);
+    function shape(s) { return s && s.user ? { userId: s.user.id, email: s.user.email || '' } : null; }
+    return {
+      session: async function () { var r = await c.auth.getSession(); return shape(r.data && r.data.session); },
+      onAuth: function (cb) { c.auth.onAuthStateChange(function (ev, s) { setTimeout(function () { cb(shape(s)); }, 0); }); },
+      signIn: async function (email, password) { var r = await c.auth.signInWithPassword({ email: email, password: password }); if (r.error) throw r.error; },
+      signOut: async function () { var r = await c.auth.signOut({ scope: 'local' }); if (r.error) throw r.error; },
+      load: async function () { var r = await c.from('cebok_progress').select('outcome,domain,level,note,updated_at'); if (r.error) throw r.error; return r.data; },
+      upsert: async function (rows) { var r = await c.from('cebok_progress').upsert(rows, { onConflict: 'user_id,outcome,domain' }); if (r.error) throw r.error; }
+    };
+  }
+
+  function exportJson() {
+    var out = { source: 'CEBOK3', exported_at: new Date().toISOString(), outcomes: OUT.map(function (o) {
+      var x = { id: o.id, name: o.name, cognitive: { level: row(o.id + ':c').level, target: o.cog.length, note: row(o.id + ':c').note } };
+      if (o.aff) x.affective = { level: row(o.id + ':a').level, target: o.aff.length, note: row(o.id + ':a').note };
+      return x;
+    }) };
+    var a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' })), download: 'cebok3-progres.json' });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  /* ---------------------------------------------------------------- boot */
+  async function boot() {
+    loadLocal();
+    renderLegend();
+    renderSummary();
+    renderLists();
+    $('exp').addEventListener('click', exportJson);
+    $('acct').addEventListener('click', function () { if (session) accountSheet(); else signInSheet(); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeModal(); });
+
+    if (window.__CEBOK_DB) db = window.__CEBOK_DB;
+    else {
+      var cfg = config();
+      if (cfg && window.supabase && window.supabase.createClient) {
+        try { db = makeDb(cfg); } catch (e) { db = null; }
+      }
+    }
+    if (!db) { setSync('local'); return; }
+    setSync('out');
+    db.onAuth(onSession);
+    try { onSession(await db.session()); } catch (e) { setSync(isOffline(e) ? 'off' : 'err', errText(e)); }
+    window.addEventListener('online', function () { pull(true); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) pull(false); });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
