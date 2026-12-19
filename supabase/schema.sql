@@ -147,13 +147,13 @@ begin
   new.created_at := old.created_at;
   if new.role is distinct from old.role then
     if coalesce(public.my_role(), '') <> 'lead' then
-      raise exception 'Hanya Lead QC yang bisa mengubah peran';
+      raise exception 'Hanya Bos yang bisa mengubah peran';
     end if;
     if old.role = 'lead' and new.role <> 'lead'
        and (select count(*) from public.profiles p
             join public.accounts_secret s on s.profile_id = p.id
             where p.role = 'lead' and p.id <> old.id) = 0 then
-      raise exception 'Harus ada minimal satu Lead QC';
+      raise exception 'Harus ada minimal satu Bos';
     end if;
   end if;
   return new;
@@ -293,7 +293,7 @@ begin
     return jsonb_build_object('ok', false, 'msg',
       'Terlalu banyak percobaan. Coba lagi setelah ' ||
       to_char(rec.locked_until at time zone 'Asia/Jakarta', 'HH24:MI') ||
-      ' WIB, atau minta Lead QC mengatur ulang sandi.');
+      ' WIB, atau minta Yusuf mengatur ulang sandi.');
   end if;
   if crypt(coalesce(p_password, ''), rec.pass_hash) <> rec.pass_hash then
     update public.accounts_secret
@@ -334,7 +334,7 @@ end $$;
 create or replace function public.qct_reset_password(p_profile uuid, p_new text) returns void
 language plpgsql security definer set search_path = public, extensions as $$
 begin
-  if coalesce(public.my_role(), '') <> 'lead' then raise exception 'Hanya Lead QC'; end if;
+  if coalesce(public.my_role(), '') <> 'lead' then raise exception 'Hanya Bos'; end if;
   if char_length(coalesce(p_new, '')) < 8 or octet_length(p_new) > 72 then
     raise exception 'Kata sandi 8-72 karakter';
   end if;
@@ -350,7 +350,7 @@ end $$;
 create or replace function public.qct_remove_legacy(p_profile uuid) returns void
 language plpgsql security definer set search_path = public as $$
 begin
-  if coalesce(public.my_role(), '') <> 'lead' then raise exception 'Hanya Lead QC'; end if;
+  if coalesce(public.my_role(), '') <> 'lead' then raise exception 'Hanya Bos'; end if;
   delete from public.profiles where id = p_profile and username is null;
   if not found then raise exception 'Hanya akun lama tanpa username yang bisa dihapus di sini'; end if;
 end $$;
